@@ -1,18 +1,38 @@
-# ExamParse
+# ExamParse 📄➡️📊
 
-A Python library for converting exam PDFs (AP/SAT/ACT) to structured JSON with high-fidelity extraction of questions, choices, math (LaTeX), images/figures, and tables.
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-## Features
+A powerful Python library for converting exam PDFs (AP/SAT/ACT) to structured JSON with high-fidelity extraction of questions, choices, math (LaTeX), images/figures, and tables.
 
-- **Comprehensive Extraction**: Extract questions, multiple-choice options, math formulas (as LaTeX), images, figures, and tables
-- **Adaptive Testing Ready**: JSON output includes fields for skills, difficulty, IRT parameters, and constraints
-- **Multi-Backend Support**: Pluggable backends for different extraction strategies
-- **OCR Fallback**: Automatic OCR for scanned pages using Tesseract
-- **Math Recognition**: LaTeX conversion of mathematical formulas using pix2tex
-- **Debug Tools**: Visual overlay generation showing extracted elements and bounding boxes
-- **Confidence Scoring**: Quality metrics for extraction confidence and flags for review
+## 📋 Table of Contents
+- [Features](#-features)
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Usage Examples](#-usage-examples)
+- [JSON Output Format](#-json-output-format)
+- [Architecture](#-architecture)
+- [Development](#-development)
+- [License](#-license)
 
-## Installation
+## 🚀 Features
+
+### Core Capabilities
+- ✅ **Comprehensive Extraction**: Questions, multiple-choice options, math formulas (LaTeX), images, figures, and tables
+- ✅ **Adaptive Testing Ready**: Full support for skills, difficulty, IRT parameters, and constraints
+- ✅ **Multi-Backend Support**: Pluggable architecture for different extraction strategies
+- ✅ **Smart Layout Detection**: Handles multi-column layouts and page-spanning questions
+- ✅ **Intelligent Asset Attachment**: Automatically associates figures/tables with relevant questions
+
+### Advanced Features
+- 🔬 **OCR Support**: Automatic OCR for scanned pages using Tesseract
+- 🧮 **Math Recognition**: LaTeX conversion of formulas using pix2tex
+- 🎯 **Debug Tools**: Visual overlay generation with color-coded bounding boxes
+- 📊 **Confidence Scoring**: Quality metrics and validation flags for review
+- 📝 **Multiple Export Formats**: JSON and Markdown with customizable options
+
+## 📦 Installation
 
 ```bash
 pip install examparse
@@ -34,7 +54,7 @@ Some dependencies require system packages:
 - **Poppler** (for PDF rendering): `apt-get install poppler-utils` or `brew install poppler`
 - **Ghostscript** (for camelot-py): `apt-get install ghostscript` or `brew install ghostscript`
 
-## Quick Start
+## 🎯 Quick Start
 
 ### Command Line
 
@@ -79,7 +99,41 @@ for issue in issues:
     print(f"Warning: {issue}")
 ```
 
-## JSON Output Format
+## 📋 Usage Examples
+
+### Converting Different PDF Types
+
+```bash
+# Digital PDF with math formulas
+examparse convert math_exam.pdf --math-ocr --assets-dir ./assets/
+
+# Scanned PDF requiring OCR
+examparse convert scanned_exam.pdf --ocr always --dpi 300
+
+# Mixed digital/scanned content
+examparse convert mixed_exam.pdf --ocr auto
+
+# Two-column layout
+examparse convert ap_exam.pdf --assets-dir ./assets/
+```
+
+### Working with Results
+
+```python
+from examparse import convert, validate
+
+# Convert and analyze
+result = convert("exam.pdf")
+print(f"Found {result.total_questions} questions")
+print(f"MCQs: {result.mcq_count}")
+print(f"Questions needing review: {len(result.needs_review)}")
+
+# Export to different formats
+result.to_json("output.json")
+result.to_markdown("output.md")
+```
+
+## 📄 JSON Output Format
 
 The output JSON is designed for adaptive testing systems:
 
@@ -127,7 +181,7 @@ The output JSON is designed for adaptive testing systems:
 }
 ```
 
-## Architecture
+## 🏗️ Architecture
 
 ExamParse uses a multi-stage pipeline:
 
@@ -140,6 +194,52 @@ ExamParse uses a multi-stage pipeline:
 7. **Asset Attachment**: Associate figures/tables with questions
 8. **Validation**: Score confidence and flag issues
 
-## License
+## 🔧 Development
 
-MIT License - see LICENSE file for details
+### Running Tests
+```bash
+# Install dev dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest tests/
+
+# Run with coverage
+pytest --cov=examparse tests/
+```
+
+### Contributing
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Project Structure
+```
+examparse/
+├── src/examparse/
+│   ├── models/          # Pydantic data models
+│   ├── core/            # Core processing pipeline
+│   ├── backends/        # Extraction backends
+│   ├── debug/           # Debug and visualization tools
+│   └── cli.py           # Command-line interface
+├── tests/               # Test suite
+├── pyproject.toml       # Project configuration
+└── README.md
+```
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with [pdfplumber](https://github.com/jsvine/pdfplumber) for PDF extraction
+- OCR powered by [Tesseract](https://github.com/tesseract-ocr/tesseract)
+- Math recognition using [pix2tex](https://github.com/lukas-blecher/LaTeX-OCR)
+- Table extraction with [Camelot](https://github.com/camelot-dev/camelot)
+
+## 📧 Contact
+
+For questions or support, please open an issue on GitHub.
