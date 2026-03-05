@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "examparse"
+version = "0.1.0"
+description = "Convert exam PDFs (AP/SAT/ACT) to structured JSON with high-fidelity extraction of questions, choices, math, images, and tables"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["pdf", "exam", "parser", "ocr", "adaptive-testing", "sat", "act", "ap"]
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Text Processing",
+]
+
+dependencies = [
+    "pdfplumber>=0.11.9",
+    "pypdfium2>=5.5.0",
+    "pytesseract>=0.3.10",
+    "camelot-py[base]>=1.0.9",
+    "pix2tex>=0.1.4",
+    "pydantic>=2.0",
+    "typer>=0.9.0",
+    "Pillow>=10.0.0",
+    "pdf2image>=1.16.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.7.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "ipdb>=0.13.13",
+]
+
+[project.scripts]
+examparse = "examparse.cli:app"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/examparse",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/examparse"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501", # line too long (handled by black)
+    "B008", # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
